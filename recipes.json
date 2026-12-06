@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 12,
   "grid": {
     "columns": 6,
     "rows": 4,
@@ -45,12 +45,12 @@
       "brightness": 40,
       "shift": {
         "dx": 10,
-        "dy": 0
+        "dy": 4
       },
       "steps": [
         "my_brightness(+40)",
-        "invert",
-        "shift(+10,+0)"
+        "my_flip_horizontal()",
+        "my_shift(+10, +4)"
       ]
     },
     {
@@ -62,11 +62,11 @@
       "brightness": -40,
       "shift": {
         "dx": -10,
-        "dy": 0
+        "dy": 5
       },
       "steps": [
-        "invert",
-        "shift(-10,+0)",
+        "my_flip_horizontal()",
+        "my_shift(-10, +5)",
         "my_brightness(-40)"
       ]
     },
@@ -78,13 +78,13 @@
       "channelIndex": 1,
       "brightness": 40,
       "shift": {
-        "dx": 0,
-        "dy": 10
+        "dx": 10,
+        "dy": 6
       },
       "steps": [
-        "shift(+0,+10)",
+        "my_shift(+10, +6)",
         "my_brightness(+40)",
-        "invert"
+        "my_flip_horizontal()"
       ]
     },
     {
@@ -95,13 +95,13 @@
       "channelIndex": 1,
       "brightness": -40,
       "shift": {
-        "dx": 0,
-        "dy": -10
+        "dx": -10,
+        "dy": -4
       },
       "steps": [
         "my_brightness(-40)",
-        "shift(+0,-10)",
-        "invert"
+        "my_shift(-10, -4)",
+        "my_flip_horizontal()"
       ]
     },
     {
@@ -113,12 +113,12 @@
       "brightness": 40,
       "shift": {
         "dx": 10,
-        "dy": 0
+        "dy": -5
       },
       "steps": [
-        "invert",
+        "my_flip_horizontal()",
         "my_brightness(+40)",
-        "shift(+10,+0)"
+        "my_shift(+10, -5)"
       ]
     },
     {
@@ -130,11 +130,11 @@
       "brightness": -40,
       "shift": {
         "dx": -10,
-        "dy": 0
+        "dy": -6
       },
       "steps": [
-        "shift(-10,+0)",
-        "invert",
+        "my_shift(-10, -6)",
+        "my_flip_horizontal()",
         "my_brightness(-40)"
       ]
     },
@@ -146,13 +146,13 @@
       "channelIndex": 0,
       "brightness": 40,
       "shift": {
-        "dx": 0,
-        "dy": 11
+        "dx": 11,
+        "dy": 4
       },
       "steps": [
         "my_brightness(+40)",
-        "invert",
-        "shift(+0,+11)"
+        "my_flip_horizontal()",
+        "my_shift(+11, +4)"
       ]
     },
     {
@@ -163,12 +163,12 @@
       "channelIndex": 0,
       "brightness": -40,
       "shift": {
-        "dx": 0,
-        "dy": -11
+        "dx": -11,
+        "dy": 5
       },
       "steps": [
-        "invert",
-        "shift(+0,-11)",
+        "my_flip_horizontal()",
+        "my_shift(-11, +5)",
         "my_brightness(-40)"
       ]
     },
@@ -181,12 +181,12 @@
       "brightness": 40,
       "shift": {
         "dx": 11,
-        "dy": 0
+        "dy": 6
       },
       "steps": [
-        "shift(+11,+0)",
+        "my_shift(+11, +6)",
         "my_brightness(+40)",
-        "invert"
+        "my_flip_horizontal()"
       ]
     },
     {
@@ -198,12 +198,12 @@
       "brightness": -40,
       "shift": {
         "dx": -11,
-        "dy": 0
+        "dy": -4
       },
       "steps": [
         "my_brightness(-40)",
-        "shift(-11,+0)",
-        "invert"
+        "my_shift(-11, -4)",
+        "my_flip_horizontal()"
       ]
     },
     {
@@ -214,13 +214,13 @@
       "channelIndex": 2,
       "brightness": 40,
       "shift": {
-        "dx": 0,
-        "dy": 11
+        "dx": 11,
+        "dy": -5
       },
       "steps": [
-        "invert",
+        "my_flip_horizontal()",
         "my_brightness(+40)",
-        "shift(+0,+11)"
+        "my_shift(+11, -5)"
       ]
     },
     {
@@ -231,216 +231,216 @@
       "channelIndex": 2,
       "brightness": -40,
       "shift": {
-        "dx": 0,
-        "dy": -11
+        "dx": -11,
+        "dy": -6
       },
       "steps": [
-        "shift(+0,-11)",
-        "invert",
+        "my_shift(-11, -6)",
+        "my_flip_horizontal()",
         "my_brightness(-40)"
       ]
     },
     {
       "number": 13,
-      "region": "위쪽",
-      "condition": "y < h/2",
+      "region": "왼쪽",
+      "condition": "x < w/2",
       "channel": "R",
       "channelIndex": 0,
       "brightness": 40,
       "shift": {
         "dx": 12,
-        "dy": 0
+        "dy": 4
       },
       "steps": [
         "my_brightness(+40)",
-        "invert",
-        "shift(+12,+0)"
+        "my_flip_horizontal()",
+        "my_shift(+12, +4)"
       ]
     },
     {
       "number": 14,
-      "region": "위쪽",
-      "condition": "y < h/2",
+      "region": "왼쪽",
+      "condition": "x < w/2",
       "channel": "R",
       "channelIndex": 0,
       "brightness": -40,
       "shift": {
         "dx": -12,
-        "dy": 0
+        "dy": 5
       },
       "steps": [
-        "invert",
-        "shift(-12,+0)",
+        "my_flip_horizontal()",
+        "my_shift(-12, +5)",
         "my_brightness(-40)"
       ]
     },
     {
       "number": 15,
-      "region": "위쪽",
-      "condition": "y < h/2",
+      "region": "왼쪽",
+      "condition": "x < w/2",
       "channel": "G",
       "channelIndex": 1,
       "brightness": 40,
       "shift": {
-        "dx": 0,
-        "dy": 12
+        "dx": 12,
+        "dy": 6
       },
       "steps": [
-        "shift(+0,+12)",
+        "my_shift(+12, +6)",
         "my_brightness(+40)",
-        "invert"
+        "my_flip_horizontal()"
       ]
     },
     {
       "number": 16,
-      "region": "위쪽",
-      "condition": "y < h/2",
+      "region": "왼쪽",
+      "condition": "x < w/2",
       "channel": "G",
       "channelIndex": 1,
       "brightness": -40,
       "shift": {
-        "dx": 0,
-        "dy": -12
+        "dx": -12,
+        "dy": -4
       },
       "steps": [
         "my_brightness(-40)",
-        "shift(+0,-12)",
-        "invert"
+        "my_shift(-12, -4)",
+        "my_flip_horizontal()"
       ]
     },
     {
       "number": 17,
-      "region": "위쪽",
-      "condition": "y < h/2",
+      "region": "왼쪽",
+      "condition": "x < w/2",
       "channel": "B",
       "channelIndex": 2,
       "brightness": 40,
       "shift": {
         "dx": 12,
-        "dy": 0
+        "dy": -5
       },
       "steps": [
-        "invert",
+        "my_flip_horizontal()",
         "my_brightness(+40)",
-        "shift(+12,+0)"
+        "my_shift(+12, -5)"
       ]
     },
     {
       "number": 18,
-      "region": "위쪽",
-      "condition": "y < h/2",
+      "region": "왼쪽",
+      "condition": "x < w/2",
       "channel": "B",
       "channelIndex": 2,
       "brightness": -40,
       "shift": {
         "dx": -12,
-        "dy": 0
+        "dy": -6
       },
       "steps": [
-        "shift(-12,+0)",
-        "invert",
+        "my_shift(-12, -6)",
+        "my_flip_horizontal()",
         "my_brightness(-40)"
       ]
     },
     {
       "number": 19,
-      "region": "아래쪽",
-      "condition": "y >= h/2",
+      "region": "오른쪽",
+      "condition": "x >= w/2",
       "channel": "R",
       "channelIndex": 0,
       "brightness": 40,
       "shift": {
-        "dx": 0,
-        "dy": 13
+        "dx": 13,
+        "dy": 4
       },
       "steps": [
         "my_brightness(+40)",
-        "invert",
-        "shift(+0,+13)"
+        "my_flip_horizontal()",
+        "my_shift(+13, +4)"
       ]
     },
     {
       "number": 20,
-      "region": "아래쪽",
-      "condition": "y >= h/2",
+      "region": "오른쪽",
+      "condition": "x >= w/2",
       "channel": "R",
       "channelIndex": 0,
       "brightness": -40,
       "shift": {
-        "dx": 0,
-        "dy": -13
+        "dx": -13,
+        "dy": 5
       },
       "steps": [
-        "invert",
-        "shift(+0,-13)",
+        "my_flip_horizontal()",
+        "my_shift(-13, +5)",
         "my_brightness(-40)"
       ]
     },
     {
       "number": 21,
-      "region": "아래쪽",
-      "condition": "y >= h/2",
+      "region": "오른쪽",
+      "condition": "x >= w/2",
       "channel": "G",
       "channelIndex": 1,
       "brightness": 40,
       "shift": {
         "dx": 13,
-        "dy": 0
+        "dy": 6
       },
       "steps": [
-        "shift(+13,+0)",
+        "my_shift(+13, +6)",
         "my_brightness(+40)",
-        "invert"
+        "my_flip_horizontal()"
       ]
     },
     {
       "number": 22,
-      "region": "아래쪽",
-      "condition": "y >= h/2",
+      "region": "오른쪽",
+      "condition": "x >= w/2",
       "channel": "G",
       "channelIndex": 1,
       "brightness": -40,
       "shift": {
         "dx": -13,
-        "dy": 0
+        "dy": -4
       },
       "steps": [
         "my_brightness(-40)",
-        "shift(-13,+0)",
-        "invert"
+        "my_shift(-13, -4)",
+        "my_flip_horizontal()"
       ]
     },
     {
       "number": 23,
-      "region": "아래쪽",
-      "condition": "y >= h/2",
+      "region": "오른쪽",
+      "condition": "x >= w/2",
       "channel": "B",
       "channelIndex": 2,
       "brightness": 40,
       "shift": {
-        "dx": 0,
-        "dy": 13
+        "dx": 13,
+        "dy": -5
       },
       "steps": [
-        "invert",
+        "my_flip_horizontal()",
         "my_brightness(+40)",
-        "shift(+0,+13)"
+        "my_shift(+13, -5)"
       ]
     },
     {
       "number": 24,
-      "region": "아래쪽",
-      "condition": "y >= h/2",
+      "region": "오른쪽",
+      "condition": "x >= w/2",
       "channel": "B",
       "channelIndex": 2,
       "brightness": -40,
       "shift": {
-        "dx": 0,
-        "dy": -13
+        "dx": -13,
+        "dy": -6
       },
       "steps": [
-        "shift(+0,-13)",
-        "invert",
+        "my_shift(-13, -6)",
+        "my_flip_horizontal()",
         "my_brightness(-40)"
       ]
     }

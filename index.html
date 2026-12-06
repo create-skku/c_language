@@ -158,6 +158,11 @@ h2{letter-spacing:-.045em;font-size:clamp(24px,3vw,31px);line-height:1.3;margin:
 #pageGuide .guides{display:grid;gap:13px}
 #pageSubmit{margin-top:20px}
 #pageSubmit code{font-weight:750;color:#205da8}
+
+.submit-notice{margin-top:20px;padding:15px 17px;background:#f6f8fc;border:1px solid #e0e7f0;border-radius:10px}
+.submit-notice h4{margin:0 0 7px;font-size:14px}
+.submit-notice ul{margin:0;padding-left:21px;color:#3a4d60;font-size:13px}
+.submit-notice li{margin:8px 0;line-height:1.7}
 </style>
 </head>
 <body>
@@ -172,9 +177,15 @@ h2{letter-spacing:-.045em;font-size:clamp(24px,3vw,31px);line-height:1.3;margin:
 <div class="rule-item"><span class="rule-no">02</span><div><h2>작성 범위</h2><p>제공된 소스 구조를 활용하며, 학생은 <code>student.c</code>의 TODO 부분을 직접 완성합니다. 영상 자르기, 영상처리 함수 3개와 레시피 함수 연결이 평가 대상입니다.</p></div></div>
 <div class="rule-item"><span class="rule-no">03</span><div><h2>AI 사용 금지</h2><p>GitHub Copilot 등 AI 코드 생성과 외부 생성형 AI를 이용한 문제 풀이는 허용되지 않습니다. 일반적인 문법 강조 및 IntelliSense 기능은 사용할 수 있습니다.</p></div></div>
 <div class="rule-item"><span class="rule-no">04</span><div><h2>본인 확인 및 제출</h2><p>본인의 학번으로 문제를 확인하고 직접 수행하세요. <code>student.c</code>, <code>result.png</code>, <code>파일명.exe</code> 을 zip파일로 압축하여 icampus 에 업로드 합니다.</p></div></div>
+<div class="rule-item"><span class="rule-no">05</span><div><h2>화상강의용 스마트폰 배치</h2><p>화상강의용 스마트폰을 학생의 신체 일부, 키보드, 모니터가 모두 보이는 위치에 배치하여 수업에 참여합니다.</p></div></div>
+<div class="rule-item"><span class="rule-no">06</span><div><h2>시험 전 신분증 확인</h2><p>시험 시작 전에 신분증 검사를 진행합니다. 개인정보는 가리고 진행합니다. 인정 신분증: 주민등록증, 운전면허증, 여권.</p></div></div>
+<div class="rule-item"><span class="rule-no">07</span><div><h2>시험 중 카메라 유지</h2><p>시험 중 카메라 화면을 끄지 않습니다. 무단으로 끌 경우 “부정행위”로 간주합니다.</p></div></div>
+<div class="rule-item"><span class="rule-no">08</span><div><h2>교수자에게 문의</h2><p>필요 시 iCampus 메시지를 통해 교수자에게 전달합니다.</p></div></div>
+<div class="rule-item"><span class="rule-no">09</span><div><h2>시험 답안 ZIP 제출</h2><p>시험답안 제출 파일은 ZIP 파일로 압축하여 “과제평가 &gt; 기말고사 &gt; 코딩 실습 평가 과제(기말고사 반영)”에 업로드합니다.</p></div></div>
+<div class="rule-item"><span class="rule-no">10</span><div><h2>화면 녹화 MP4 제출</h2><p>노트북 모니터 화면 녹화본 MP4 파일을 저장하고 “과제평가 &gt; 기말고사 &gt; 화면녹화 업로드”에 업로드합니다.</p></div></div>
 </div>
 <div aria-label="시험 유의사항 동의" class="consent-checks" role="group">
-<label><input id="agreeNotice" type="checkbox"/>시험 진행 방법, 작성 범위, 제출 안내를 확인했습니다.</label>
+<label><input id="agreeNotice" type="checkbox"/>시험 진행 방법, 신분증 확인, 카메라 유지, 녹화 및 제출 안내를 확인했습니다.</label>
 <label><input id="agreeIntegrity" type="checkbox"/>본인의 학번으로 직접 작성하며, AI 코드 생성 도구를 사용하지 않겠습니다.</label>
 </div>
 <div class="consent-actions"><button class="primary" disabled="" id="agreeContinue" type="button">동의하고 학번 입력 →</button></div>
@@ -208,7 +219,7 @@ h2{letter-spacing:-.045em;font-size:clamp(24px,3vw,31px);line-height:1.3;margin:
 <div><div class="coord-top"><div><h4>문제 1의 실제 픽셀 좌표</h4><small>모든 좌표는 0부터 시작합니다.</small></div><span class="pill" id="rowCol">--열 --행</span></div><div class="coords-grid"><div class="coord"><label>시작 X (x0)</label><strong id="x0">0</strong><code>px</code></div><div class="coord"><label>시작 Y (y0)</label><strong id="y0">0</strong><code>px</code></div><div class="coord"><label>가로 길이 (width)</label><strong id="tw">256</strong><code>px</code></div><div class="coord"><label>세로 길이 (height)</label><strong id="th">256</strong><code>px</code></div></div><div class="coord-hint">경계는 <strong id="boundsText"></strong>입니다. <code>x1</code>, <code>y1</code>은 마지막 픽셀 다음 위치인 <strong>끝 경계(미포함)</strong>입니다.</div><div class="tile-preview"><canvas aria-label="본인 타일 원본 미리보기" height="256" id="cropCanvas" width="256"></canvas><div><strong>실제 타일 미리보기</strong><br/>원본에서 지정 좌표만 잘랐을 때의 모습<br/><span style="color:#718195">(정답 처리 결과는 제공하지 않습니다)</span></div></div></div>
 </div>
 </div>
-<div class="panel download-panel"><div><strong>시험 자료 다운로드</strong><p>제공된 ZIP을 풀고 <code>student.c</code>의 TODO 부분을 작성하세요.</p></div><a class="primary download-link" href="student_exam_files_v12.zip" download="student_exam_files_v12.zip">시험 소스 ZIP 다운로드 ↓</a></div>
+<div class="panel download-panel"><div><strong>시험 자료 다운로드</strong><p>제공된 ZIP을 풀고 <code>student.c</code>의 TODO 부분을 작성하세요.</p></div><a class="primary download-link" href="student_exam_files_v13.zip" download="student_exam_files_v13.zip">시험 소스 ZIP 다운로드 ↓</a></div>
 <div class="problems">
 <article class="panel task"><div class="task-num">문제 <strong>01</strong></div><div><h3>내 타일의 위치 계산과 자르기 <span class="pill">10점</span></h3><p>원본 영상 <code>original.png</code>에서 <strong id="problem1Tile"></strong>번 타일을 정확하게 추출하세요.</p><ul><li><code>tile_bounds()</code>: 6×4 분할에 맞는 시작점 <code>(x0,y0)</code>과 끝 경계 <code>(x1,y1)</code>을 계산합니다.</li><li><code>crop()</code>: 해당 픽셀을 새 메모리로 복사해 자른 영상을 만듭니다.</li></ul><div class="hint-line">내 타일: 시작 좌표 <strong id="p1Start"></strong> / 가로 <strong>256 px</strong> / 세로 <strong>256 px</strong></div><div class="task-foot"><span class="tag">원본: 1536×1024</span><span class="tag strong">타일: 256×256</span><span class="tag">RGB 3바이트/픽셀</span></div></div></article>
 <article class="panel task"><div class="task-num">문제 <strong>02</strong></div><div><h3>영상처리 함수 3개 작성 <span class="pill">45점</span></h3><p>다음 세 함수를 직접 구현하세요. 각 15점이며, 문제 3에서 모두 사용합니다.</p><ul><li><code>my_flip_horizontal()</code>: RGB 영상을 좌우로 반전합니다.</li><li><code>my_brightness()</code>: 본인에게 지정된 <strong id="p2Region"></strong> 영역의 <strong id="p2Channel"></strong> 채널만 <strong id="p2Amount"></strong> 변경합니다.</li><li><code>my_shift()</code>: 본인에게 지정된 이동량에 따라 영상을 이동하고, 빈 영역은 검은색(0)으로 처리합니다.</li></ul><div class="hint-line">밝기 처리 시 지정하지 않은 픽셀과 채널은 유지하고, 변경된 값은 0~255 범위로 제한합니다.</div></div></article>
@@ -228,7 +239,14 @@ h2{letter-spacing:-.045em;font-size:clamp(24px,3vw,31px);line-height:1.3;margin:
 <section data-screen="submit" id="pageSubmit">
 <div class="panel" style="padding:23px 27px">
 <h3 style="margin:0 0 9px;font-size:19px">제출 파일</h3>
-<p style="margin:0;font-size:15px"><code>student.c</code>, <code>result.png</code>, <code>파일명.exe</code> 을 zip파일로 압축하여 icampus 에 업로드 합니다.</p>
+<p style="margin:0;font-size:15px"><code>student.c</code>, <code>result.png</code>, <code>파일명.exe</code> 파일을 하나의 ZIP 파일로 압축하여 제출합니다.</p>
+<div class="submit-notice">
+<h4>마지막 유의사항</h4>
+<ul>
+<li>시험답안 제출 파일은 ZIP 파일로 압축하여 <strong>“과제평가 &gt; 기말고사 &gt; 코딩 실습 평가 과제(기말고사 반영)”</strong>에 업로드합니다.</li>
+<li>노트북 모니터 화면 녹화본 MP4 파일을 저장하고 <strong>“과제평가 &gt; 기말고사 &gt; 화면녹화 업로드”</strong>에 업로드합니다.</li>
+</ul>
+</div>
 </div>
 </section>
 <p class="foot">C Programming Practical Assessment · 개인별 문제 안내</p>
